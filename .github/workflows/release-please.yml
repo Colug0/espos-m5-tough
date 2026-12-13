@@ -86,7 +86,7 @@ jobs:
       release_created: ${{ steps.rp.outputs.release_created }}
       tag_name: ${{ steps.rp.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5
         id: rp
         with:
           config-file: release-please-config.json
@@ -106,7 +106,7 @@ jobs:
     if: needs.release-please.outputs.release_created == 'true'
     permissions:
       contents: write
-    uses: signalk-espOS/espOS/.github/workflows/release-firmware.yml@8018d6b757316f4cab843f2599bbbf593c2a45a7 # v0.29.2
+    uses: signalk-espOS/espOS/.github/workflows/release-firmware.yml@b1af0bb7f89d0551ed506b7bc54abf3910867657 # v0.40.0
     with:
       name: m5-tough
       builds: '[{"target": "esp32"}]'
